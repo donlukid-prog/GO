@@ -1,0 +1,887 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE HUNGRY NEST | Rewards Club</title>
+
+<style>
+:root {
+    --green: #173d2d;
+    --gold: #e8bd58;
+    --cream: #fff6e3;
+    --text: #20352a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f0e7;
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: var(--green);
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+.logo {
+    font-size: 45px;
+}
+
+.brand {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.tagline {
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px;
+}
+
+button {
+    border: 0;
+    padding: 13px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.tab {
+    background: #e5e0d4;
+    color: var(--green);
+}
+
+.tab.active,
+.primary {
+    background: var(--green);
+    color: white;
+}
+
+main {
+    max-width: 850px;
+    margin: auto;
+    padding: 10px 16px 40px;
+}
+
+.panel {
+    background: white;
+    padding: 24px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 25px #173d2d12;
+}
+
+h2 {
+    margin-top: 5px;
+}
+
+p {
+    color: #718075;
+    line-height: 1.6;
+}
+
+.eyebrow {
+    color: #a87522;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd4c3;
+    border-radius: 12px;
+    margin-top: 7px;
+    font-size: 15px;
+}
+
+.card {
+    background: linear-gradient(140deg,#fff8e8,#f0dfb6);
+    border: 1px solid #e3c77d;
+    border-radius: 20px;
+    padding: 22px;
+    margin-top: 20px;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pill {
+    background: #e6c46e;
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.stamps {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 9px;
+    margin: 22px 0;
+}
+
+.stamp {
+    aspect-ratio: 1;
+    border-radius: 13px;
+    background: #e7e2d5;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.stamp.filled {
+    background: #e8bd58;
+}
+
+.progress {
+    height: 9px;
+    background: #e6e0d3;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #c58e2e;
+    transition: .3s;
+}
+
+.rewards {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+.qr-panel {
+    text-align: center;
+    margin-top: 15px;
+}
+
+#qrcode {
+    display: inline-block;
+    background: white;
+    padding: 12px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+    gap: 12px;
+}
+
+.stat {
+    padding: 18px;
+    background: #f4f0e7;
+    border-radius: 15px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 27px;
+    margin-top: 8px;
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.food {
+    background: #f7edda;
+    border-radius: 15px;
+    padding: 18px 5px;
+    text-align: center;
+    font-size: 28px;
+}
+
+.food span {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.notice {
+    background: #fff4d8;
+    border-left: 4px solid var(--gold);
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.message {
+    margin-top: 12px;
+    font-size: 13px;
+    white-space: pre-wrap;
+}
+
+footer {
+    background: var(--green);
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+footer p {
+    color: #e8e1d1;
+}
+
+footer a {
+    display: inline-block;
+    background: var(--gold);
+    color: #382b12;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+@media(max-width:500px) {
+    .brand {font-size:25px}
+    .panel {padding:17px}
+    .stamps {gap:6px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🐦</div>
+    <div class="brand">THE HUNGRY NEST</div>
+    <div class="tagline">EAT • ENJOY • REPEAT</div>
+</header>
+
+<nav>
+    <button class="tab active" id="customerTab"
+        onclick="showPage('customer')">
+        CUSTOMER CARD
+    </button>
+
+    <button class="tab" id="adminTab"
+        onclick="showPage('admin')">
+        ADMIN LOGIN
+    </button>
+</nav>
+
+<main>
+
+<!-- CUSTOMER SECTION -->
+
+<section id="customer">
+
+<div class="panel">
+
+<div class="eyebrow">WELCOME TO OUR REWARDS CLUB</div>
+
+<h2>Good Food. Great Rewards.</h2>
+
+<p>
+Join THE HUNGRY NEST Rewards Club.
+Collect stamps and unlock free food rewards.
+</p>
+
+<div id="registerBox">
+
+<h3>Create Your Digital Card</h3>
+
+<label>Your Name</label>
+<input id="custName" placeholder="Enter your name">
+
+<label>Phone Number</label>
+<input id="custPhone" placeholder="Enter phone number">
+
+<button class="primary" onclick="registerCustomer()">
+CREATE MY CARD
+</button>
+
+<div id="registerMsg" class="message"></div>
+
+</div>
+
+<div id="customerCard" class="hidden">
+
+<div class="card">
+
+<div class="card-heading">
+
+<div>
+<div class="eyebrow">THE HUNGRY NEST</div>
+<h2>MY REWARDS CARD</h2>
+</div>
+
+<div class="pill">MEMBER</div>
+
+</div>
+
+<div style="margin-top:20px">
+<strong id="customerName"></strong>
+
+<strong id="countLabel"
+style="float:right">0 / 10</strong>
+</div>
+
+<div class="stamps" id="stamps"></div>
+
+<div class="progress">
+<span id="progress"></span>
+</div>
+
+<div class="rewards">
+
+<strong id="rewardOne">
+5 STAMPS = 1 FREE ITEM
+</strong>
+
+<strong id="rewardTwo">
+10 STAMPS = 2 FREE ITEMS
+</strong>
+
+</div>
+
+</div>
+
+<div class="qr-panel">
+
+<h3>Your Personal QR Code</h3>
+
+<div id="qrcode"></div>
+
+<p>
+Show this QR code at THE HUNGRY NEST
+to collect your stamps.
+</p>
+
+</div>
+
+</div>
+
+<div class="notice" style="margin-top:18px">
+One approved stamp can be added every 2.5 hours.
+Rewards are subject to shop verification.
+</div>
+
+<div class="food-grid">
+
+<div class="food">
+🥪
+<span>SANDWICHES</span>
+</div>
+
+<div class="food">
+☕
+<span>COFFEE & TEA</span>
+</div>
+
+<div class="food">
+🍔
+<span>BURGERS</span>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ADMIN SECTION -->
+
+<section id="admin" class="hidden">
+
+<div class="panel">
+
+<div class="eyebrow">PRIVATE OWNER AREA</div>
+
+<h2>Admin Dashboard</h2>
+
+<div id="loginBox">
+
+<label>Admin Password</label>
+
+<input type="password"
+id="adminPassword"
+placeholder="Enter admin password">
+
+<button class="primary" onclick="adminLogin()">
+LOGIN
+</button>
+
+<div id="loginMsg" class="message"></div>
+
+</div>
+
+<div id="dashboard" class="hidden">
+
+<div class="grid">
+
+<div class="stat">
+Total Customers
+<strong id="totalCustomers">0</strong>
+</div>
+
+<div class="stat">
+Total Stamps
+<strong id="totalStamps">0</strong>
+</div>
+
+<div class="stat">
+Rewards Pending
+<strong id="rewardsPending">0</strong>
+</div>
+
+</div>
+
+<div class="panel" style="margin-top:20px">
+
+<h3>Scan Customer QR Code</h3>
+
+<div id="reader"
+style="width:100%;max-width:420px">
+</div>
+
+<p>Or enter the QR token manually:</p>
+
+<input id="manualToken"
+placeholder="Enter customer QR token">
+
+<button class="primary" onclick="awardStamp()">
+APPROVE PURCHASE & ADD STAMP
+</button>
+
+<div id="scanMsg" class="message"></div>
+
+</div>
+
+<div class="panel">
+
+<h3>Customer Records</h3>
+
+<div id="records">Loading...</div>
+
+</div>
+
+<button onclick="logout()">
+LOGOUT
+</button>
+
+</div>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<div class="brand">THE HUNGRY NEST</div>
+
+<p>Follow our food journey on Instagram.</p>
+
+<a href="https://www.instagram.com/thehungarynest/"
+target="_blank">
+INSTAGRAM
+</a>
+
+<p>Thank you for being part of our family.</p>
+
+</footer>
+
+
+<!-- QR LIBRARIES -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+
+<script>
+
+let adminPass = sessionStorage.getItem("hnAdmin") || "";
+
+let scanner = null;
+
+
+function showPage(page) {
+
+    document.getElementById("customer")
+        .classList.toggle("hidden", page !== "customer");
+
+    document.getElementById("admin")
+        .classList.toggle("hidden", page !== "admin");
+
+    document.getElementById("customerTab")
+        .classList.toggle("active", page === "customer");
+
+    document.getElementById("adminTab")
+        .classList.toggle("active", page === "admin");
+}
+
+
+async function api(url, options = {}) {
+
+    const response = await fetch("/api" + url, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            ...(options.headers || {})
+        }
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(data.message || "Something went wrong");
+    }
+
+    return data;
+}
+
+
+function drawCard(customer) {
+
+    document.getElementById("registerBox")
+        .classList.add("hidden");
+
+    document.getElementById("customerCard")
+        .classList.remove("hidden");
+
+    document.getElementById("customerName")
+        .textContent = customer.name;
+
+    document.getElementById("countLabel")
+        .textContent = customer.stamps + " / 10";
+
+    const stamps = document.getElementById("stamps");
+
+    stamps.innerHTML = "";
+
+    for (let i = 0; i < 10; i++) {
+
+        const item = document.createElement("div");
+
+        item.className = "stamp" +
+            (i < customer.stamps ? " filled" : "");
+
+        item.textContent = i < customer.stamps ? "🥄" : "+";
+
+        stamps.appendChild(item);
+    }
+
+    document.getElementById("progress")
+        .style.width = (customer.stamps * 10) + "%";
+
+    document.getElementById("rewardOne")
+        .textContent = customer.stamps >= 5
+        ? "✓ 1 FREE ITEM UNLOCKED"
+        : "5 STAMPS = 1 FREE ITEM";
+
+    document.getElementById("rewardTwo")
+        .textContent = customer.stamps >= 10
+        ? "✓ 2 FREE ITEMS UNLOCKED"
+        : "10 STAMPS = 2 FREE ITEMS";
+
+    const qr = document.getElementById("qrcode");
+
+    qr.innerHTML = "";
+
+    new QRCode(qr, {
+        text: customer.qrToken,
+        width: 180,
+        height: 180
+    });
+}
+
+
+async function registerCustomer() {
+
+    const msg = document.getElementById("registerMsg");
+
+    msg.textContent = "Creating your card...";
+
+    try {
+
+        const customer = await api("/customers", {
+            method: "POST",
+
+            body: JSON.stringify({
+
+                name: document.getElementById("custName").value,
+
+                phone: document.getElementById("custPhone").value
+
+            })
+        });
+
+        localStorage.setItem("hnToken", customer.qrToken);
+
+        drawCard(customer);
+
+        msg.textContent = "";
+
+    } catch (error) {
+
+        msg.textContent = error.message;
+    }
+}
+
+
+async function adminLogin() {
+
+    const password =
+        document.getElementById("adminPassword").value;
+
+    try {
+
+        await api("/admin/login", {
+
+            method: "POST",
+
+            body: JSON.stringify({password})
+
+        });
+
+        adminPass = password;
+
+        sessionStorage.setItem("hnAdmin", password);
+
+        document.getElementById("loginBox")
+            .classList.add("hidden");
+
+        document.getElementById("dashboard")
+            .classList.remove("hidden");
+
+        await loadStats();
+
+        startScanner();
+
+    } catch (error) {
+
+        document.getElementById("loginMsg")
+            .textContent = error.message;
+    }
+}
+
+
+async function loadStats() {
+
+    const data = await api("/admin/stats", {
+
+        headers: {
+            "X-Admin-Password": adminPass
+        }
+
+    });
+
+    document.getElementById("totalCustomers")
+        .textContent = data.customers;
+
+    document.getElementById("totalStamps")
+        .textContent = data.stamps;
+
+    document.getElementById("rewardsPending")
+        .textContent = data.rewardsPending;
+
+    const records = document.getElementById("records");
+
+    records.innerHTML = "";
+
+    data.records.forEach(customer => {
+
+        const row = document.createElement("p");
+
+        row.textContent =
+            customer.name + " | " +
+            customer.phone + " | " +
+            customer.stamps + "/10 Stamps";
+
+        records.appendChild(row);
+    });
+
+    if (!data.records.length) {
+        records.textContent = "No customers registered yet.";
+    }
+}
+
+
+function startScanner() {
+
+    if (!window.Html5Qrcode) {
+        document.getElementById("scanMsg").textContent =
+            "QR scanner library unavailable. Use manual entry.";
+        return;
+    }
+
+    scanner = new Html5Qrcode("reader");
+
+    scanner.start(
+        {facingMode: "environment"},
+
+        {
+            fps: 10,
+            qrbox: {width: 220, height: 220}
+        },
+
+        decodedText => {
+
+            document.getElementById("manualToken")
+                .value = decodedText;
+
+            scanner.pause(true);
+
+            document.getElementById("scanMsg")
+                .textContent =
+                "QR detected. Approve the purchase to add a stamp.";
+
+        },
+
+        () => {}
+
+    ).catch(() => {
+
+        document.getElementById("scanMsg")
+            .textContent =
+            "Camera unavailable. Enter QR token manually.";
+
+    });
+}
+
+
+async function awardStamp() {
+
+    const token =
+        document.getElementById("manualToken").value.trim();
+
+    const msg = document.getElementById("scanMsg");
+
+    if (!token) {
+
+        msg.textContent = "Scan or enter a customer QR token.";
+
+        return;
+    }
+
+    try {
+
+        const customer = await api(
+            "/admin/stamp/" + encodeURIComponent(token),
+
+            {
+                method: "POST",
+
+                headers: {
+                    "X-Admin-Password": adminPass
+                }
+            }
+        );
+
+        msg.textContent =
+            "Stamp added for " + customer.name +
+            ". Total: " + customer.stamps + "/10";
+
+        await loadStats();
+
+    } catch (error) {
+
+        msg.textContent = error.message;
+
+    } finally {
+
+        if (scanner) {
+            try {
+                scanner.resume();
+            } catch (e) {}
+        }
+    }
+}
+
+
+function logout() {
+
+    if (scanner) {
+        scanner.stop().catch(() => {});
+    }
+
+    sessionStorage.removeItem("hnAdmin");
+
+    adminPass = "";
+
+    document.getElementById("dashboard")
+        .classList.add("hidden");
+
+    document.getElementById("loginBox")
+        .classList.remove("hidden");
+
+}
+
+
+async function restoreCustomer() {
+
+    const token = localStorage.getItem("hnToken");
+
+    if (!token) return;
+
+    try {
+
+        const customer = await api(
+            "/customers/" + encodeURIComponent(token)
+        );
+
+        drawCard(customer);
+
+    } catch (error) {
+
+        localStorage.removeItem("hnToken");
+    }
+}
+
+
+restoreCustomer();
+
+</script>
+
+</body>
+</html>
